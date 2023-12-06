@@ -1,0 +1,58 @@
+﻿@model IEnumerable<Model.Product>
+
+@{
+    ViewBag.Title = "Manage Products";
+}
+@Html.ActionLink("Back", "Index", "Home", null, new { @class = "btn btn-danger", @style = "display:block;" })
+<br />
+<h2>Manage Products</h2>
+<br />
+<p>
+    <a href="@Url.Action("AddProduct", "Product")" class="btn btn-dark border-dark">
+        <i class="fa-solid fa-plus"></i>
+        <span>
+            Create New Product
+        </span>
+    </a>
+</p>
+<table class="table table-light table-striped">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.ProductName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.MinimumQuantity)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.MaximumQuantity)
+        </th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.ProductID) - @Html.DisplayFor(modelItem => item.ProductName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.MinimumQuantity)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.MaximumQuantity)
+            </td>
+            <td>
+                @Html.ActionLink("Edit", "EditProduct", new { productID = item.ProductID }, new { @class = "btn btn-warning" })
+                @if (item.Enabled)
+                {
+                    @Html.ActionLink("Disable", "EnableDisableProduct", new { productID = item.ProductID, value = false }, new { @class = "btn btn-danger" })
+                }
+                else
+                {
+                    @Html.ActionLink("Enable", "EnableDisableProduct", new { productID = item.ProductID, value = true }, new { @class = "btn btn-success" })
+                }
+            </td>
+        </tr>
+    }
+
+</table>

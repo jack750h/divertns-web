@@ -1,0 +1,52 @@
+﻿@model Model.Product
+
+@{
+    ViewBag.Title = "Edit Product";
+}
+@Html.ActionLink("Back", "Index", "Product", null, new { @class = "btn btn-danger", @style = "display:block;" })
+<br />
+<h2>Edit Product</h2>
+<br />
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        @Html.HiddenFor(model => model.ProductID)
+        <div class="form-group">
+            @Html.LabelFor(model => model.ProductID, htmlAttributes: new { @class = "control-label col" })
+            <div class="col">
+                @Html.EditorFor(model => model.ProductID, new { htmlAttributes = new { @class = "form-control border-dark disabled", disabled = "disabled" } })
+            </div>
+        </div>
+        <br />
+        <div class="form-group">
+            @Html.LabelFor(model => model.ProductName, htmlAttributes: new { @class = "control-label col" })
+            <div class="col">
+                @Html.EditorFor(model => model.ProductName, new { htmlAttributes = new { @class = "form-control border-dark" } })
+            </div>
+        </div>
+        <br />
+        <div class="form-group">
+            @Html.LabelFor(model => model.MinimumQuantity, htmlAttributes: new { @class = "control-label col" })
+            <div class="col">
+                @Html.EditorFor(model => model.MinimumQuantity, new { htmlAttributes = new { @class = "form-control border-dark" } })
+            </div>
+        </div>
+        <br />
+        <div class="form-group">
+            @Html.LabelFor(model => model.MaximumQuantity, htmlAttributes: new { @class = "control-label col" })
+            <div class="col">
+                @Html.EditorFor(model => model.MaximumQuantity, new { htmlAttributes = new { @class = "form-control border-dark" } })
+            </div>
+        </div>
+        <br />
+        <p class="text-danger">@ViewBag.Msg</p>
+        <br />
+        <div class="form-group">
+            <div class="col">
+                <input type="submit" value="Save" class="btn btn-success" style="display:block; width:100%;" />
+            </div>
+        </div>
+    </div>
+}

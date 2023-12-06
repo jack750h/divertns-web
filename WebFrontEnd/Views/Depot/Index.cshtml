@@ -1,0 +1,70 @@
+﻿@model IEnumerable<Model.Depot>
+
+@{
+    ViewBag.Title = "Manage Depots";
+}
+@Html.ActionLink("Back", "Index", "Home", null, new { @class = "btn btn-danger", @style = "display:block;" })
+<br />
+<h2>Manage Depots</h2>
+<br />
+<p>
+    <a href="@Url.Action("AddDepot", "Depot")" class="btn btn-dark border-dark">
+        <i class="fa-solid fa-plus"></i>
+        <span>
+            Create New Depot
+        </span>
+    </a>
+</p>
+<table class="table table-light table-striped">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.DepotName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.DepotCard)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.DepotAddress)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.DepotPhoneNumber)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.QCIntervalName)
+        </th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.DepotID) - @Html.DisplayFor(modelItem => item.DepotName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DepotCard)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DepotAddress)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DepotPhoneNumber)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.QCIntervalName)
+            </td>
+            <td>
+                @Html.ActionLink("Edit", "EditDepot", new { depotID = item.DepotID }, new { @class = "btn btn-warning" })
+                @if (item.Enabled)
+                {
+                    @Html.ActionLink("Disable", "EnableDisableDepot", new { depotID = item.DepotID, value = false }, new { @class = "btn btn-danger" })
+                }
+                else
+                {
+                    @Html.ActionLink("Enable", "EnableDisableDepot", new { depotID = item.DepotID, value = true }, new { @class = "btn btn-success" })
+                }
+            </td>
+        </tr>
+    }
+
+</table>

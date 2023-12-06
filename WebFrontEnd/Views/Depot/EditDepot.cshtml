@@ -1,0 +1,66 @@
+﻿@model Model.Depot
+
+@{
+    ViewBag.Title = "Edit Depot";
+}
+@Html.ActionLink("Back", "Index", "Depot", null, new { @class = "btn btn-danger", @style = "display:block;" })
+<br />
+<h2>Edit Depot</h2>
+<br />
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        @Html.HiddenFor(model => model.DepotID)
+        <div class="form-group">
+            @Html.LabelFor(model => model.DepotID, htmlAttributes: new { @class = "control-label col" })
+            <div class="col">
+                @Html.EditorFor(model => model.DepotID, new { htmlAttributes = new { @class = "form-control border-dark disabled", disabled = "disabled" } })
+            </div>
+        </div>
+        <br />
+        <div class="form-group">
+            @Html.LabelFor(model => model.DepotCard, htmlAttributes: new { @class = "control-label col" })
+            <div class="col">
+                @Html.EditorFor(model => model.DepotCard, new { htmlAttributes = new { @class = "form-control border-dark" } })
+            </div>
+        </div>
+        <br />
+        <div class="form-group">
+            @Html.LabelFor(model => model.DepotName, htmlAttributes: new { @class = "control-label col" })
+            <div class="col">
+                @Html.EditorFor(model => model.DepotName, new { htmlAttributes = new { @class = "form-control border-dark" } })
+            </div>
+        </div>
+        <br />
+        <div class="form-group">
+            @Html.LabelFor(model => model.DepotAddress, htmlAttributes: new { @class = "control-label col" })
+            <div class="col">
+                @Html.EditorFor(model => model.DepotAddress, new { htmlAttributes = new { @class = "form-control border-dark" } })
+            </div>
+        </div>
+        <br />
+        <div class="form-group">
+            @Html.LabelFor(model => model.DepotPhoneNumber, htmlAttributes: new { @class = "control-label col" })
+            <div class="col">
+                @Html.EditorFor(model => model.DepotPhoneNumber, new { htmlAttributes = new { @class = "form-control border-dark" } })
+            </div>
+        </div>
+        <br />
+        <div class="form-group">
+            @Html.LabelFor(model => model.QCIntervalID, htmlAttributes: new { @class = "control-label col" })
+            <div class="col">
+                @Html.DropDownList("QCIntervalID", new SelectList(ViewBag.QCIntervals, "QCIntervalID", "QCIntervalName"), new { @class = "form-control border-dark" })
+            </div>
+        </div>
+        <br />
+        <p class="text-danger">@ViewBag.Msg</p>
+        <br />
+        <div class="form-group">
+            <div class="col">
+                <input type="submit" value="Save" class="btn btn-success" style="display:block; width:100%;" />
+            </div>
+        </div>
+    </div>
+}
