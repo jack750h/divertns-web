@@ -43,6 +43,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Entities\AccessLevel.cs" />
+    <Compile Include="Entities\DataClass.cs" />
     <Compile Include="Entities\Depot.cs" />
     <Compile Include="Entities\Login.cs" />
     <Compile Include="Entities\Product.cs" />

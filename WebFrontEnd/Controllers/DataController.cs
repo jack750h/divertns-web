@@ -1,4 +1,5 @@
-﻿using Service;
+﻿using Model;
+using Service;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,6 +14,7 @@ namespace WebFrontEnd.Controllers
     {
         private readonly ProductService productService = new ProductService();
         private readonly DepotService depotService = new DepotService();
+        private readonly DataService dataService = new DataService();
 
         [Route("productlist")]
         [HttpGet]
@@ -26,6 +28,40 @@ namespace WebFrontEnd.Controllers
         public IHttpActionResult GetDepots()
         {
             return Ok(depotService.GetDepotLocations());
+        }
+
+        [Route("insertScanline")]
+        [HttpPost]
+        public IHttpActionResult InsertScanline([FromBody] Scanline info)
+        {
+            try 
+            {
+                if (dataService.InsertScanline(info))
+                    return Ok();
+                else
+                    return BadRequest();
+            }
+            catch (Exception ex)
+            {
+                return InternalServerError(ex);
+            }
+        }
+
+        [Route("insertQC")]
+        [HttpPost]
+        public IHttpActionResult InsertQC([FromBody] QualityControl info)
+        {
+            try
+            {
+                if (dataService.InsertQC(info))
+                    return Ok();
+                else
+                    return BadRequest();
+            }
+            catch (Exception ex)
+            {
+                return InternalServerError(ex);
+            }
         }
     }
 }
