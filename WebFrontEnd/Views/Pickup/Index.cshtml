@@ -1,0 +1,34 @@
+﻿@using ReportViewerForMvc;
+
+@{
+    ViewBag.Title = "Pickups";
+}
+
+@Html.ActionLink("Back", "Index", "Home", null, new { @class = "btn btn-danger", @style = "display:block;" })
+<br />
+<div class="container">
+    <div class="row">
+        <div class="col-md-4 text-center">
+            @Html.ActionLink("Search by Driver ID Card", "SearchByDriver", "Pickup", null, new { @class = "btn btn-dark" })
+        </div>
+        <div class="col-md-4 text-center">
+            @Html.ActionLink("Search by Depot Card", "SearchByDriver", "Pickup", null, new { @class = "btn btn-dark" })
+        </div>
+        <div class="col-md-4 text-center">
+            @Html.ActionLink("Search by Dates", "SearchByDates", "Pickup", null, new { @class = "btn btn-dark" })
+        </div>
+    </div>
+</div>
+<br />
+<h2 class="text-center">Pickup Information</h2>
+<br />
+<div class="text-center">
+    @if ((int)ViewBag.Count > 0)
+    {
+        @Html.ReportViewer(ViewBag.ReportViewer as Microsoft.Reporting.WebForms.ReportViewer, new { @style = "height:60vh;width:100%;background-color:white;" })
+    }
+    else
+    {
+        <h2>There are no results!</h2>
+    }
+</div>

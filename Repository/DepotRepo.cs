@@ -103,7 +103,7 @@ namespace Repository
         {
             List<ParmStruct> parms = new List<ParmStruct>()
             {
-                new ParmStruct("@DepotCard", SqlDbType.Int, 0, depotCard, ParameterDirection.Input)
+                new ParmStruct("@DepotCard", SqlDbType.VarChar, 0, depotCard, ParameterDirection.Input)
             };
 
             return Convert.ToInt32(db.GetValue("spDoesDepotCardExist", parms)) == 1;

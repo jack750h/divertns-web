@@ -28,5 +28,25 @@ namespace Service
         {
             return repo.InsertQC(info);
         }
+
+        public List<Scanline> GetTodaysScanlines()
+        {
+            return repo.GetTodaysScanlines();
+        }
+
+        public List<Scanline> GetScanlinesByDriver(string idCard)
+        {
+            return repo.GetScanlinesByDriver(idCard);
+        }
+
+        public List<Scanline> GetScanlinesByDepot(string depotCard)
+        {
+            return repo.GetScanlinesByDepot(depotCard);
+        }
+
+        public List<Scanline> GetScanlinesByDates(DateTime start, DateTime end)
+        {
+            return repo.GetScanlinesByDates(start, end);
+        }
     }
 }

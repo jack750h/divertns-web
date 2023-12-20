@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
+using System.Net.NetworkInformation;
 using System.Text;
 using System.Threading.Tasks;
 using Types;
@@ -60,6 +61,101 @@ namespace Repository
             };
 
             return db.SendData("spInsertQCRecord", parms) > 0;
+        }
+
+        public List<Scanline> GetTodaysScanlines()
+        {
+            List<Scanline> info = new List<Scanline>();
+
+            DataTable dt = db.GetData("spGetTodaysPickups");
+
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(PopulateScanlineObj(row));
+            }
+
+            return info;
+        }
+
+        public List<Scanline> GetScanlinesByDriver(string idCard)
+        {
+            List<Scanline> info = new List<Scanline>();
+
+            List<ParmStruct> parms = new List<ParmStruct>()
+            {
+                new ParmStruct("@DriverID", SqlDbType.VarChar, 50, idCard, ParameterDirection.Input)
+            };
+
+            DataTable dt = db.GetData("spGetPickupsByDriver", parms);
+
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(PopulateScanlineObj(row));
+            }
+
+            return info;
+        }
+
+        public List<Scanline> GetScanlinesByDepot(string depotCard)
+        {
+            List<Scanline> info = new List<Scanline>();
+
+            List<ParmStruct> parms = new List<ParmStruct>()
+            {
+                new ParmStruct("@DepotCard", SqlDbType.VarChar, 50, depotCard, ParameterDirection.Input)
+            };
+
+            DataTable dt = db.GetData("spGetPickupsByDepot", parms);
+
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(PopulateScanlineObj(row));
+            }
+
+            return info;
+        }
+
+        public List<Scanline> GetScanlinesByDates(DateTime start, DateTime end)
+        {
+            List<Scanline> info = new List<Scanline>();
+
+            List<ParmStruct> parms = new List<ParmStruct>()
+            {
+                new ParmStruct("@Start", SqlDbType.DateTime, 0, start, ParameterDirection.Input),
+                new ParmStruct("@End", SqlDbType.DateTime, 0, end, ParameterDirection.Input)
+            };
+
+            DataTable dt = db.GetData("spGetPickupsByDates", parms);
+
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(PopulateScanlineObj(row));
+            }
+
+            return info;
+        }
+
+        private static Scanline PopulateScanlineObj(DataRow row)
+        {
+            return new Scanline
+            {
+                TagNumber = row["TagNumber"].ToString(),
+                QCTagNumber = row["QCTagNumber"].ToString(),
+                Prefix = row["Prefix"].ToString(),
+                IDCode = row["IDCode"].ToString(),
+                DriverInitials = row["DriverInitials"].ToString(),
+                TrailerNumber = row["TrailerNumber"].ToString(),
+                DepotCard = row["DepotCard"].ToString(),
+                ProductID = row["ProductID"].ToString(),
+                Quantity = row["Quantity"].ToString(),
+                Container = row["Container"].ToString(),
+                Date = row["Date"].ToString(),
+                Time = row["Time"].ToString(),
+                Type = row["Type"].ToString(),
+                Rejected = Convert.ToBoolean(row["Rejected"]),
+                Printed = Convert.ToBoolean(row["Printed"]),
+                IsQC = Convert.ToBoolean(row["IsQC"])
+            };
         }
     }
 }
