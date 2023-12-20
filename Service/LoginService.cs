@@ -56,5 +56,10 @@ namespace Service
         {
             return repo.EditAccount(info);
         }
+
+        public bool UpdateSecretKey(int userID, string key)
+        {
+            return repo.UpdateSecretKey(userID, key);
+        }
     }
 }

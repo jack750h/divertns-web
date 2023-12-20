@@ -149,6 +149,17 @@ namespace Repository
             }
         }
 
+        public bool UpdateSecretKey(int userID, string key)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>()
+            {
+                new ParmStruct("@UserID", SqlDbType.Int, 0, userID, ParameterDirection.Input),
+                new ParmStruct("@Key", SqlDbType.VarChar, 0, key, ParameterDirection.Input),
+            };
+
+            return db.SendData("spUpdateSecretKey", parms) > 0;
+        }
+
         #region Private Methods
         private string HashPassword(string password)
         {
@@ -176,7 +187,9 @@ namespace Repository
                 FullName = row["FullName"].ToString(),
                 EmailAddress = row["EmailAddress"].ToString(),
                 AccessID = Convert.ToInt32(row["AccessID"]),
-                AccessName = row["AccessName"].ToString()
+                AccessName = row["AccessName"].ToString(),
+                SecretKey = row["SecretKey"].ToString(),
+                IsAuthEnabled = Convert.ToBoolean(row["IsAuthEnabled"])
             };
 
             if (row.IsNull("LastLoggedIn"))

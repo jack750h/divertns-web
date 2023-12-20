@@ -38,5 +38,9 @@ namespace Model
         public string AccessName { get; set; }
 
         public DateTime? LastLoggedIn { get; set; }
+
+        public string SecretKey { get; set; }
+
+        public bool IsAuthEnabled { get; set; }
     }
 }
