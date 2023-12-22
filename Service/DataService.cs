@@ -48,5 +48,10 @@ namespace Service
         {
             return repo.GetScanlinesByDates(start, end);
         }
+
+        public List<Scanline> GetScanlinesByTagNumber(string tagNumber)
+        {
+            return repo.GetScanlinesByTagNumber(tagNumber);
+        }
     }
 }

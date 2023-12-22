@@ -135,6 +135,25 @@ namespace Repository
             return info;
         }
 
+        public List<Scanline> GetScanlinesByTagNumber(string tagNumber)
+        {
+            List<Scanline> info = new List<Scanline>();
+
+            List<ParmStruct> parms = new List<ParmStruct>()
+            {
+                new ParmStruct("@TagNumber", SqlDbType.VarChar, 50, tagNumber, ParameterDirection.Input)
+            };
+
+            DataTable dt = db.GetData("spGetPickupsByTagNumber", parms);
+
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(PopulateScanlineObj(row));
+            }
+
+            return info;
+        }
+
         private static Scanline PopulateScanlineObj(DataRow row)
         {
             return new Scanline

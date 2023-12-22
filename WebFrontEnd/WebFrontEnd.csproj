@@ -248,6 +248,7 @@
     <Content Include="Views\Pickup\SearchByDepot.cshtml" />
     <Content Include="Views\Pickup\SearchByDates.cshtml" />
     <Content Include="Views\Login\Enable2FA.cshtml" />
+    <Content Include="Views\Pickup\SearchByTag.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

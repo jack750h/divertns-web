@@ -111,6 +111,32 @@ namespace WebFrontEnd.Controllers
             return View("Index");
         }
 
+        public ActionResult SearchByTag()
+        {
+            if (Session["Username"] == null)
+                return RedirectToAction("NoPermission", "Login");
+
+            return View();
+        }
+
+        [HttpPost]
+        public ActionResult SearchByTag(string tagNumber)
+        {
+            if (Session["Username"] == null)
+                return RedirectToAction("NoPermission", "Login");
+
+            if (string.IsNullOrEmpty(tagNumber) || string.IsNullOrWhiteSpace(tagNumber))
+            {
+                ViewBag.ReportViewer = GenerateScanlineReport(service.GetTodaysScanlines());
+                ViewBag.Msg = "Tag Number cannot be blank!";
+                return View();
+            }
+
+            ViewBag.ReportViewer = GenerateScanlineReport(service.GetScanlinesByTagNumber(tagNumber));
+
+            return View("Index");
+        }
+
         private ReportViewer GenerateScanlineReport(List<Scanline> info)
         {
             ReportViewer reportViewer = new ReportViewer
