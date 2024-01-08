@@ -154,6 +154,20 @@ namespace Repository
             return info;
         }
 
+        public List<Scanline> GetRejectedRecords()
+        {
+            List<Scanline> info = new List<Scanline>();
+
+            DataTable dt = db.GetData("spGetRejectedRecords");
+
+            foreach(DataRow row in dt.Rows)
+            {
+                info.Add(PopulateScanlineObj(row));
+            }
+
+            return info;
+        }
+
         private static Scanline PopulateScanlineObj(DataRow row)
         {
             return new Scanline

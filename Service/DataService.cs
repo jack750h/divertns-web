@@ -53,5 +53,10 @@ namespace Service
         {
             return repo.GetScanlinesByTagNumber(tagNumber);
         }
+
+        public List<Scanline> GetRejectedRecords()
+        {
+            return repo.GetRejectedRecords();
+        }
     }
 }

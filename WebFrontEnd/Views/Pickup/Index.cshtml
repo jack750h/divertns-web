@@ -8,17 +8,20 @@
 <br />
 <div class="container">
     <div class="row">
-        <div class="col-md-3 text-center">
+        <div class="col text-center">
             @Html.ActionLink("Search by Driver ID Card", "SearchByDriver", "Pickup", null, new { @class = "btn btn-dark" })
         </div>
-        <div class="col-md-3 text-center">
+        <div class="col text-center">
             @Html.ActionLink("Search by Depot Card", "SearchByDriver", "Pickup", null, new { @class = "btn btn-dark" })
         </div>
-        <div class="col-md-3 text-center">
+        <div class="col text-center">
             @Html.ActionLink("Search by Dates", "SearchByDates", "Pickup", null, new { @class = "btn btn-dark" })
         </div>
-        <div class="col-md-3 text-center">
+        <div class="col text-center">
             @Html.ActionLink("Search by Tag Number", "SearchByTag", "Pickup", null, new { @class = "btn btn-dark" })
+        </div>
+        <div class="col text-center">
+            @Html.ActionLink("Rejected Records", "RejectedRecords", "Pickup", null, new { @class = "btn btn-dark" })
         </div>
     </div>
 </div>

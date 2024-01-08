@@ -17,7 +17,7 @@ namespace WebFrontEnd.Controllers
             if (Session["Username"] == null)
                 return RedirectToAction("NoPermission", "Login");
 
-            ViewBag.ReportViewer = GenerateScanlineReport(service.GetTodaysScanlines());
+            ViewBag.ReportViewer = GenerateScanlineReport(service.GetTodaysScanlines(), "Driver Pickup");
 
             return View();
         }
@@ -38,12 +38,12 @@ namespace WebFrontEnd.Controllers
 
             if (string.IsNullOrEmpty(idCard) || string.IsNullOrWhiteSpace(idCard))
             {
-                ViewBag.ReportViewer = GenerateScanlineReport(service.GetTodaysScanlines());
+                ViewBag.ReportViewer = GenerateScanlineReport(service.GetTodaysScanlines(), "Driver Pickup");
                 ViewBag.Msg = "Driver ID Card cannot be blank!";
                 return View();
             }
 
-            ViewBag.ReportViewer = GenerateScanlineReport(service.GetScanlinesByDriver(idCard));
+            ViewBag.ReportViewer = GenerateScanlineReport(service.GetScanlinesByDriver(idCard), "Driver Pickup by Driver ID");
 
             return View("Index");
         }
@@ -64,12 +64,12 @@ namespace WebFrontEnd.Controllers
 
             if (string.IsNullOrEmpty(depotCard) || string.IsNullOrWhiteSpace(depotCard))
             {
-                ViewBag.ReportViewer = GenerateScanlineReport(service.GetTodaysScanlines());
+                ViewBag.ReportViewer = GenerateScanlineReport(service.GetTodaysScanlines(), "Driver Pickup");
                 ViewBag.Msg = "Depot Card cannot be blank!";
                 return View();
             }
 
-            ViewBag.ReportViewer = GenerateScanlineReport(service.GetScanlinesByDepot(depotCard));
+            ViewBag.ReportViewer = GenerateScanlineReport(service.GetScanlinesByDepot(depotCard), "Driver Pickup by Depot Card");
 
             return View("Index");
         }
@@ -88,7 +88,7 @@ namespace WebFrontEnd.Controllers
             if (Session["Username"] == null)
                 return RedirectToAction("NoPermission", "Login");
 
-            ViewBag.ReportViewer = GenerateScanlineReport(service.GetTodaysScanlines());
+            ViewBag.ReportViewer = GenerateScanlineReport(service.GetTodaysScanlines(), "Driver Pickup");
 
             if (!start.HasValue)
             {
@@ -106,7 +106,7 @@ namespace WebFrontEnd.Controllers
                 return View();
             }
 
-            ViewBag.ReportViewer = GenerateScanlineReport(service.GetScanlinesByDates(start.Value, end.Value));
+            ViewBag.ReportViewer = GenerateScanlineReport(service.GetScanlinesByDates(start.Value, end.Value), "Driver Pickup by Dates");
 
             return View("Index");
         }
@@ -127,17 +127,28 @@ namespace WebFrontEnd.Controllers
 
             if (string.IsNullOrEmpty(tagNumber) || string.IsNullOrWhiteSpace(tagNumber))
             {
-                ViewBag.ReportViewer = GenerateScanlineReport(service.GetTodaysScanlines());
+                ViewBag.ReportViewer = GenerateScanlineReport(service.GetTodaysScanlines(), "Driver Pickup");
                 ViewBag.Msg = "Tag Number cannot be blank!";
                 return View();
             }
 
-            ViewBag.ReportViewer = GenerateScanlineReport(service.GetScanlinesByTagNumber(tagNumber));
+            ViewBag.ReportViewer = GenerateScanlineReport(service.GetScanlinesByTagNumber(tagNumber), "Driver Pickup by Tag Number");
 
             return View("Index");
         }
 
-        private ReportViewer GenerateScanlineReport(List<Scanline> info)
+        public ActionResult RejectedRecords()
+        {
+            if (Session["Username"] == null)
+                return RedirectToAction("NoPermission", "Login");
+
+
+            ViewBag.ReportViewer = GenerateScanlineReport(service.GetRejectedRecords(), "Rejected Records");
+
+            return View("Index");
+        }
+
+        private ReportViewer GenerateScanlineReport(List<Scanline> info, string name)
         {
             ReportViewer reportViewer = new ReportViewer
             {
@@ -151,7 +162,9 @@ namespace WebFrontEnd.Controllers
             reportViewer.LocalReport.ReportPath = Request.MapPath(Request.ApplicationPath) + @"\Reports\ScanlineReport.rdlc";
             reportViewer.LocalReport.DataSources.Add(new ReportDataSource("ScanlineInfo", info));
             ReportParameter genDateTime = new ReportParameter("genDateTime", DateTime.Now.ToString("dddd, MMMM dd, yyyy"));
+            ReportParameter reportName = new ReportParameter("reportName", name);
             reportViewer.LocalReport.SetParameters(genDateTime);
+            reportViewer.LocalReport.SetParameters(reportName);
 
             return reportViewer;
         }

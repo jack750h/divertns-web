@@ -869,7 +869,7 @@
             <DataSetName>ScanlineInfo</DataSetName>
             <Top>0.01389in</Top>
             <Height>0.72917in</Height>
-            <Width>10.91593in</Width>
+            <Width>10.91594in</Width>
             <Style>
               <Border>
                 <Style>None</Style>
@@ -880,7 +880,7 @@
         <Height>0.74306in</Height>
         <Style />
       </Body>
-      <Width>10.91593in</Width>
+      <Width>10.91594in</Width>
       <Page>
         <PageHeader>
           <Height>0.62972in</Height>
@@ -894,7 +894,14 @@
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value>Driver Pickup Report</Value>
+                      <Value>=Parameters!reportName.Value</Value>
+                      <Style>
+                        <FontSize>16pt</FontSize>
+                        <FontWeight>Bold</FontWeight>
+                      </Style>
+                    </TextRun>
+                    <TextRun>
+                      <Value> Report</Value>
                       <Style>
                         <FontSize>16pt</FontSize>
                         <FontWeight>Bold</FontWeight>
@@ -982,6 +989,10 @@
       <DataType>String</DataType>
       <Prompt>ReportParameter1</Prompt>
     </ReportParameter>
+    <ReportParameter Name="reportName">
+      <DataType>String</DataType>
+      <Prompt>ReportParameter1</Prompt>
+    </ReportParameter>
   </ReportParameters>
   <ReportParametersLayout>
     <GridLayoutDefinition>
@@ -992,6 +1003,11 @@
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>0</RowIndex>
           <ParameterName>genDateTime</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>1</ColumnIndex>
+          <RowIndex>0</RowIndex>
+          <ParameterName>reportName</ParameterName>
         </CellDefinition>
       </CellDefinitions>
     </GridLayoutDefinition>
