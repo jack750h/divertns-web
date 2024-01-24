@@ -29,6 +29,11 @@ namespace Service
             return repo.InsertQC(info);
         }
 
+        public List<QualityControl> GetQCForImport()
+        {
+            return repo.GetQCForImport();
+        }
+
         public List<Scanline> GetTodaysScanlines()
         {
             return repo.GetTodaysScanlines();
@@ -57,6 +62,26 @@ namespace Service
         public List<Scanline> GetRejectedRecords()
         {
             return repo.GetRejectedRecords();
+        }
+
+        public List<LC> GetCompactionLCs()
+        {
+            return repo.GetCompactionLCs();
+        }
+
+        public int DoesLCExist(string lcNumber)
+        {
+            return repo.DoesLCExist(lcNumber);
+        }
+
+        public bool AddLC(string lcNumber)
+        {
+            return repo.AddLC(lcNumber);
+        }
+
+        public bool DeleteLC(string lcNumber)
+        {
+            return repo.DeleteLC(lcNumber);
         }
     }
 }

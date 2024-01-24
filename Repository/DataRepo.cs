@@ -63,6 +63,20 @@ namespace Repository
             return db.SendData("spInsertQCRecord", parms) > 0;
         }
 
+        public List<QualityControl> GetQCForImport()
+        {
+            List<QualityControl> info = new List<QualityControl>();
+
+            DataTable dt = db.GetData("spGetQCForImport");
+
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(PopulateQualityControlObj(row));
+            }
+
+            return info;
+        }
+
         public List<Scanline> GetTodaysScanlines()
         {
             List<Scanline> info = new List<Scanline>();
@@ -168,6 +182,50 @@ namespace Repository
             return info;
         }
 
+        public List<LC> GetCompactionLCs()
+        {
+            List<LC> info = new List<LC>();
+
+            DataTable dt = db.GetData("spGetCompactionLCs");
+
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(new LC { LCNumber = row["LC"].ToString() });
+            }
+
+            return info;
+        }
+
+        public int DoesLCExist(string lcNumber)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@LC", SqlDbType.VarChar, 50, lcNumber, ParameterDirection.Input)
+            };
+
+            return Convert.ToInt32(db.GetValue("spDoesLCExist", parms));
+        }
+
+        public bool AddLC(string lcNumber)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@LC", SqlDbType.VarChar, 50, lcNumber, ParameterDirection.Input)
+            };
+
+            return db.SendData("spAddCompactionLC", parms) > 0;
+        }
+
+        public bool DeleteLC(string lcNumber)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>
+            {
+                new ParmStruct("@LC", SqlDbType.VarChar, 50, lcNumber, ParameterDirection.Input)
+            };
+
+            return db.SendData("spDeleteCompactionLC", parms) > 0;
+        }
+
         private static Scanline PopulateScanlineObj(DataRow row)
         {
             return new Scanline
@@ -188,6 +246,22 @@ namespace Repository
                 Rejected = Convert.ToBoolean(row["Rejected"]),
                 Printed = Convert.ToBoolean(row["Printed"]),
                 IsQC = Convert.ToBoolean(row["IsQC"])
+            };
+        }
+
+        private static QualityControl PopulateQualityControlObj(DataRow row)
+        {
+            return new QualityControl
+            {
+                ContainerNumber = row["Container"].ToString(),
+                TagNumber = row["TagNumber"].ToString(),
+                ProductID = row["ProductID"].ToString(),
+                DepotCard = row["DepotCard"].ToString(),
+                Date = row["Date"].ToString(),
+                QCSeal = row["QCSeal"].ToString(),
+                IDCard = row["IDCard"].ToString(),
+                Quantity = row["Quantity"].ToString(),
+                Time = row["Time"].ToString()
             };
         }
     }

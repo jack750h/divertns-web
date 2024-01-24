@@ -148,6 +148,57 @@ namespace WebFrontEnd.Controllers
             return View("Index");
         }
 
+        public ActionResult ManageLCs()
+        {
+            if (Session["Username"] == null)
+                return RedirectToAction("NoPermission", "Login");
+
+            return View(service.GetCompactionLCs());
+        }
+
+        public ActionResult AddLC()
+        {
+            if (Session["Username"] == null)
+                return RedirectToAction("NoPermission", "Login");
+
+            return View(new LC());
+        }
+
+        [HttpPost]
+        public ActionResult AddLC(LC info)
+        {
+            if (Session["Username"] == null)
+                return RedirectToAction("NoPermission", "Login");
+
+            if (string.IsNullOrEmpty(info.LCNumber) || string.IsNullOrWhiteSpace(info.LCNumber) || info.LCNumber.Length > 8)
+            {
+                ViewBag.Msg = "LC Number is required!";
+                return View(info);
+            }
+            if (service.DoesLCExist(info.LCNumber) > 0)
+            {
+                ViewBag.Msg = "That LC Number already exists!";
+                return View(info);
+            }
+            if (!service.AddLC(info.LCNumber))
+            {
+                ViewBag.Msg = "There was a problem creating that LC, please screenshot this entire page and submit a ticket at: https://advateksupport.azurewebsites.net/Home/";
+                return View(info);
+            }
+
+            return RedirectToAction("ManageLCs");
+        }
+
+        public ActionResult DeleteLC(string lcNumber)
+        {
+            if (Session["Username"] == null)
+                return RedirectToAction("NoPermission", "Login");
+
+            service.DeleteLC(lcNumber);
+
+            return RedirectToAction("ManageLCs");
+        }
+
         private ReportViewer GenerateScanlineReport(List<Scanline> info, string name)
         {
             ReportViewer reportViewer = new ReportViewer

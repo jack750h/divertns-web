@@ -30,6 +30,20 @@ namespace WebFrontEnd.Controllers
             return Ok(depotService.GetDepotLocations());
         }
 
+        [Route("getLCs")]
+        [HttpGet]
+        public IHttpActionResult GetLCs()
+        {
+            return Ok(dataService.GetCompactionLCs());
+        }
+
+        [Route("getQC")]
+        [HttpGet]
+        public IHttpActionResult GetQCForImport()
+        {
+            return Ok(dataService.GetQCForImport());
+        }
+
         [Route("insertScanline")]
         [HttpPost]
         public IHttpActionResult InsertScanline([FromBody] Scanline info)

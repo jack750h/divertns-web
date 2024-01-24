@@ -1,0 +1,30 @@
+﻿@model Model.LC
+
+@{
+    ViewBag.Title = "Add Compaction LC";
+}
+@Html.ActionLink("Back", "ManageLCs", "Pickup", null, new { @class = "btn btn-danger", @style = "display:block;" })
+<br />
+<h2>Add Compaction LC</h2>
+<br />
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <div class="form-group">
+            @Html.LabelFor(model => model.LCNumber, htmlAttributes: new { @class = "control-label col" })
+            <div class="col">
+                @Html.EditorFor(model => model.LCNumber, new { htmlAttributes = new { @class = "form-control border-dark" } })
+            </div>
+        </div>
+        <br />
+        <p class="text-danger">@ViewBag.Msg</p>
+        <br />
+        <div class="form-group">
+            <div class="col">
+                <input type="submit" value="Save" class="btn btn-success" style="display:block; width:100%;" />
+            </div>
+        </div>
+    </div>
+}

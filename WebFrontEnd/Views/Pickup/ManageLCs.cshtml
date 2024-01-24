@@ -1,0 +1,37 @@
+﻿@model IEnumerable<Model.LC>
+
+@{
+    ViewBag.Title = "Manage Compaction LCs";
+}
+@Html.ActionLink("Back", "Index", "Home", null, new { @class = "btn btn-danger", @style = "display:block;" })
+<br />
+<h2>Manage Compaction LC's</h2>
+<br />
+<p>
+    <a href="@Url.Action("AddLC", "Pickup")" class="btn btn-dark border-dark">
+        <i class="fa-solid fa-plus"></i>
+        <span>
+            Add New Compaction LC
+        </span>
+    </a>
+</p>
+<table class="table table-light table-striped">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.LCNumber)
+        </th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.LCNumber)
+            </td>
+            <td>
+                @Html.ActionLink("Delete", "DeleteLC", new { lcNumber = item.LCNumber }, new { @class = "btn btn-danger" })
+            </td>
+        </tr>
+    }
+</table>

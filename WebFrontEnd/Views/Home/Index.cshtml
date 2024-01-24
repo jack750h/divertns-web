@@ -33,6 +33,14 @@
 <div class="card-group">
     <div class="card border-dark text-center">
         <div class="card-body">
+            <i class="fa-solid fa-warehouse-full fa-3x"></i>
+            @Html.ActionLink("Go", "Index", "Depot", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+            <h5 class="card-title">Manage Depots</h5>
+            <p class="card-text">View, add, edit, enable and disable Depots.</p>
+        </div>
+    </div>
+    <div class="card border-dark text-center">
+        <div class="card-body">
             <i class="fa-solid fa-bin-bottles-recycle fa-3x"></i>
             @Html.ActionLink("Go", "Index", "Product", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
             <h5 class="card-title">Manage Products</h5>
@@ -44,15 +52,12 @@
 <div class="card-group">
     <div class="card border-dark text-center">
         <div class="card-body">
-            <i class="fa-solid fa-warehouse-full fa-3x"></i>
-            @Html.ActionLink("Go", "Index", "Depot", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
-            <h5 class="card-title">Manage Depots</h5>
-            <p class="card-text">View, add, edit, enable and disable Depots.</p>
+            <i class="fa-solid fa-id-card-clip fa-3x"></i>
+            @Html.ActionLink("Go", "ManageLCs", "Pickup", null, new { @class = "stretched-link", @style = "background: transparent;border: none !important;font-size:0;" })
+            <h5 class="card-title">Manage Compaction LC's</h5>
+            <p class="card-text">View, add, and delete Compaction LC's</p>
         </div>
     </div>
-</div>
-<br />
-<div class="card-group">
     <div class="card border-dark text-center">
         <div class="card-body">
             <i class="fa-solid fa-users-medical fa-3x"></i>
