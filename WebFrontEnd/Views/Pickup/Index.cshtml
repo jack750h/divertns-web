@@ -9,7 +9,10 @@
 <div class="container">
     <div class="row">
         <div class="col text-center">
-            @Html.ActionLink("Search by Driver ID Card", "SearchByDriver", "Pickup", null, new { @class = "btn btn-dark" })
+            @Html.ActionLink("Home", "Index", "Pickup", null, new { @class = "btn btn-secondary" })
+        </div>
+        <div class="col text-center">
+            @Html.ActionLink("Search by Driver ID", "SearchByDriver", "Pickup", null, new { @class = "btn btn-dark" })
         </div>
         <div class="col text-center">
             @Html.ActionLink("Search by Depot Card", "SearchByDriver", "Pickup", null, new { @class = "btn btn-dark" })
