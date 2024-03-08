@@ -26,6 +26,9 @@
         <th>
             @Html.DisplayNameFor(model => model.MaximumQuantity)
         </th>
+        <th>
+            @Html.DisplayNameFor(model => model.QCEnabled)
+        </th>
         <th></th>
     </tr>
 
@@ -40,6 +43,9 @@
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.MaximumQuantity)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.QCEnabled)
             </td>
             <td>
                 @Html.ActionLink("Edit", "EditProduct", new { productID = item.ProductID }, new { @class = "btn btn-warning" })

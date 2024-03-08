@@ -66,7 +66,8 @@ namespace Repository
                 new ParmStruct("@ProductID", SqlDbType.Int, 0, info.ProductID, ParameterDirection.Input),
                 new ParmStruct("@ProductName", SqlDbType.VarChar, 50, info.ProductName, ParameterDirection.Input),
                 new ParmStruct("@MinimumQuantity", SqlDbType.Int, 0, info.MinimumQuantity, ParameterDirection.Input),
-                new ParmStruct("@MaximumQuantity", SqlDbType.Int, 0, info.MaximumQuantity, ParameterDirection.Input)
+                new ParmStruct("@MaximumQuantity", SqlDbType.Int, 0, info.MaximumQuantity, ParameterDirection.Input),
+                new ParmStruct("@QCEnabled", SqlDbType.Bit, 0, info.QCEnabled, ParameterDirection.Input)
             };
 
             return db.SendData("spEditProduct", parms) > 0;
@@ -78,7 +79,8 @@ namespace Repository
             {
                 new ParmStruct("@ProductName", SqlDbType.VarChar, 50, info.ProductName, ParameterDirection.Input),
                 new ParmStruct("@MinimumQuantity", SqlDbType.Int, 0, info.MinimumQuantity, ParameterDirection.Input),
-                new ParmStruct("@MaximumQuantity", SqlDbType.Int, 0, info.MaximumQuantity, ParameterDirection.Input)
+                new ParmStruct("@MaximumQuantity", SqlDbType.Int, 0, info.MaximumQuantity, ParameterDirection.Input),
+                new ParmStruct("@QCEnabled", SqlDbType.Bit, 0, info.QCEnabled, ParameterDirection.Input)
             };
 
             return db.SendData("spAddProduct", parms) > 0;
@@ -103,7 +105,8 @@ namespace Repository
                 ProductName = row["ProductName"].ToString(),
                 MinimumQuantity = Convert.ToInt32(row["MinimumQuantity"]),
                 MaximumQuantity = Convert.ToInt32(row["MaximumQuantity"]),
-                Enabled = Convert.ToBoolean(row["Enabled"])
+                Enabled = Convert.ToBoolean(row["Enabled"]),
+                QCEnabled = Convert.ToBoolean(row["QCEnabled"])
             };
         }
     }

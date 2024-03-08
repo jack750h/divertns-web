@@ -23,5 +23,8 @@ namespace Model
 
         [Display(Name = "Enabled?")]
         public bool Enabled { get; set; }
+
+        [Display(Name = "QC Selection Enabled?")]
+        public bool QCEnabled { get; set; }
     }
 }
