@@ -29,9 +29,29 @@ namespace Service
             return repo.InsertQC(info);
         }
 
+        public bool InsertReceiving(Receiving info)
+        {
+            return repo.InsertReceiving(info);
+        }
+
         public List<QualityControl> GetQCForImport()
         {
             return repo.GetQCForImport();
+        }
+
+        public List<Receiving> GetTodaysReceiving()
+        {
+            return repo.GetTodaysReceiving();
+        }
+
+        public List<Receiving> GetReceivingByReceiver(string idCode)
+        {
+            return repo.GetReceivingByReceiver(idCode);
+        }
+
+        public List<Receiving> GetReceivingByDates(DateTime start, DateTime end)
+        {
+            return repo.GetReceivingByDates(start, end);
         }
 
         public List<Scanline> GetTodaysScanlines()

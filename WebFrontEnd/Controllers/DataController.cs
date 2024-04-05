@@ -77,5 +77,22 @@ namespace WebFrontEnd.Controllers
                 return InternalServerError(ex);
             }
         }
+
+        [Route("insertReceiving")]
+        [HttpPost]
+        public IHttpActionResult InsertReceiving([FromBody] Receiving info)
+        {
+            try
+            {
+                if (dataService.InsertReceiving(info))
+                    return Ok();
+                else
+                    return BadRequest();
+            }
+            catch (Exception ex)
+            {
+                return InternalServerError(ex);
+            }
+        }
     }
 }

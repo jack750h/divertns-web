@@ -45,6 +45,24 @@ namespace Repository
             return db.SendData("spInsertScanline", parms) > 0;
         }
 
+        public bool InsertReceiving(Receiving info)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>()
+            {
+                new ParmStruct("@ID", SqlDbType.Int, 0, info.ID, ParameterDirection.Input),
+                new ParmStruct("@TagNumber", SqlDbType.VarChar, 50, info.TagNumber, ParameterDirection.Input),
+                new ParmStruct("@Prefix", SqlDbType.VarChar, 50, info.Prefix, ParameterDirection.Input),
+                new ParmStruct("@IDCode", SqlDbType.VarChar, 50, info.IDCode, ParameterDirection.Input),
+                new ParmStruct("@TrailerNumber", SqlDbType.VarChar, 50, info.TrailerNumber, ParameterDirection.Input),
+                new ParmStruct("@Container", SqlDbType.VarChar, 50, info.Container, ParameterDirection.Input),
+                new ParmStruct("@Date", SqlDbType.VarChar, 50, info.Date, ParameterDirection.Input),
+                new ParmStruct("@Time", SqlDbType.VarChar, 50, info.Time, ParameterDirection.Input),
+                new ParmStruct("@Printed", SqlDbType.Bit, 0, info.Printed, ParameterDirection.Input)
+            };
+
+            return db.SendData("spInsertReceiving", parms) > 0;
+        }
+
         public bool InsertQC(QualityControl info)
         {
             List<ParmStruct> parms = new List<ParmStruct>()
@@ -72,6 +90,59 @@ namespace Repository
             foreach (DataRow row in dt.Rows)
             {
                 info.Add(PopulateQualityControlObj(row));
+            }
+
+            return info;
+        }
+
+        public List<Receiving> GetTodaysReceiving()
+        {
+            List<Receiving> info = new List<Receiving>();
+
+            DataTable dt = db.GetData("spGetTodaysReceiving");
+
+            foreach(DataRow row in dt.Rows)
+            {
+                info.Add(PopulateReceivingObj(row));
+            }
+
+            return info;
+        }
+
+        public List<Receiving> GetReceivingByReceiver(string idCode)
+        {
+            List<Receiving> info = new List<Receiving>();
+
+            List<ParmStruct> parms = new List<ParmStruct>()
+            {
+                new ParmStruct("@ReceiverID", SqlDbType.VarChar, 50, idCode, ParameterDirection.Input)
+            };
+
+            DataTable dt = db.GetData("spGetReceivingByReceiver", parms);
+
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(PopulateReceivingObj(row));
+            }
+
+            return info;
+        }
+
+        public List<Receiving> GetReceivingByDates(DateTime start, DateTime end)
+        {
+            List<Receiving> info = new List<Receiving>();
+
+            List<ParmStruct> parms = new List<ParmStruct>()
+            {
+                new ParmStruct("@StartDate", SqlDbType.DateTime, 0, start, ParameterDirection.Input),
+                new ParmStruct("@EndDate", SqlDbType.DateTime, 0, end, ParameterDirection.Input)
+            };
+
+            DataTable dt = db.GetData("spGetReceivingByDates", parms);
+
+            foreach (DataRow row in dt.Rows)
+            {
+                info.Add(PopulateReceivingObj(row));
             }
 
             return info;
@@ -261,6 +332,21 @@ namespace Repository
                 QCSeal = row["QCSeal"].ToString(),
                 IDCard = row["IDCard"].ToString(),
                 Quantity = row["Quantity"].ToString(),
+                Time = row["Time"].ToString()
+            };
+        }
+
+        private static Receiving PopulateReceivingObj(DataRow row)
+        {
+            return new Receiving
+            {
+                ID = Convert.ToInt32(row["ID"]),
+                TagNumber = row["TagNumber"].ToString(),
+                Prefix = row["Prefix"].ToString(),
+                IDCode = row["IDCode"].ToString(),
+                TrailerNumber = row["TrailerNumber"].ToString(),
+                Container = row["Container"].ToString(),
+                Date = row["Date"].ToString(),
                 Time = row["Time"].ToString()
             };
         }

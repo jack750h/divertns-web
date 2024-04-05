@@ -180,6 +180,9 @@
     <Content Include="Scripts\bootstrap.js" />
     <Content Include="Scripts\bootstrap.min.js" />
     <None Include="Properties\PublishProfiles\DivertNS - Web Deploy.pubxml" />
+    <Content Include="Reports\ReceivingReport.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <None Include="Scripts\jquery-3.7.1.intellisense.js" />
     <Content Include="Scripts\jquery-3.7.1.js" />
     <Content Include="Scripts\jquery-3.7.1.min.js" />
@@ -197,6 +200,7 @@
     <Compile Include="Controllers\LoginController.cs" />
     <Compile Include="Controllers\PickupController.cs" />
     <Compile Include="Controllers\ProductController.cs" />
+    <Compile Include="Controllers\ReceivingController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -251,6 +255,9 @@
     <Content Include="Views\Pickup\SearchByTag.cshtml" />
     <Content Include="Views\Pickup\ManageLCs.cshtml" />
     <Content Include="Views\Pickup\AddLC.cshtml" />
+    <Content Include="Views\Receiving\Index.cshtml" />
+    <Content Include="Views\Receiving\SearchByReceiver.cshtml" />
+    <Content Include="Views\Receiving\SearchByDates.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
