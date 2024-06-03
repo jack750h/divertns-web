@@ -32,6 +32,9 @@
         <th>
             @Html.DisplayNameFor(model => model.QCIntervalName)
         </th>
+        <th>
+            @Html.DisplayNameFor(model => model.QCPickChance)
+        </th>
         <th></th>
     </tr>
 
@@ -52,6 +55,9 @@
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.QCIntervalName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.QCPickChance)
             </td>
             <td>
                 @Html.ActionLink("Edit", "EditDepot", new { depotID = item.DepotID }, new { @class = "btn btn-warning" })

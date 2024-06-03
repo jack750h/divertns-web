@@ -63,6 +63,26 @@ namespace Repository
             return db.SendData("spInsertReceiving", parms) > 0;
         }
 
+        public bool InsertShipping(Shipping info)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>()
+            {
+                new ParmStruct("@ID", SqlDbType.Int, 0, info.ID, ParameterDirection.Input),
+                new ParmStruct("@TagNumber", SqlDbType.VarChar, 50, info.TagNumber, ParameterDirection.Input),
+                new ParmStruct("@Prefix", SqlDbType.VarChar, 50, info.Prefix, ParameterDirection.Input),
+                new ParmStruct("@IDCode", SqlDbType.VarChar, 50, info.IDCode, ParameterDirection.Input),
+                new ParmStruct("@LCNumber", SqlDbType.VarChar, 50, info.LCNumber, ParameterDirection.Input),
+                new ParmStruct("@BOLNumber", SqlDbType.VarChar, 50, info.BOLNumber, ParameterDirection.Input),
+                new ParmStruct("@TrailerNumber", SqlDbType.VarChar, 50, info.TrailerNumber, ParameterDirection.Input),
+                new ParmStruct("@Container", SqlDbType.VarChar, 50, info.Container, ParameterDirection.Input),
+                new ParmStruct("@Date", SqlDbType.VarChar, 50, info.Date, ParameterDirection.Input),
+                new ParmStruct("@Time", SqlDbType.VarChar, 50, info.Time, ParameterDirection.Input),
+                new ParmStruct("@Printed", SqlDbType.Bit, 0, info.Printed, ParameterDirection.Input)
+            };
+
+            return db.SendData("spInsertShipping", parms) > 0;
+        }
+
         public bool InsertQC(QualityControl info)
         {
             List<ParmStruct> parms = new List<ParmStruct>()

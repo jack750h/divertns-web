@@ -34,6 +34,11 @@ namespace Service
             return repo.InsertReceiving(info);
         }
 
+        public bool InsertShipping(Shipping info)
+        {
+            return repo.InsertShipping(info);
+        }
+
         public List<QualityControl> GetQCForImport()
         {
             return repo.GetQCForImport();

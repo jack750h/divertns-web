@@ -32,5 +32,9 @@ namespace Model
 
         [Display(Name = "Enabled?")]
         public bool Enabled { get; set; }
+
+        [Display(Name = "QC Pick Chance")]
+        [DisplayFormat(DataFormatString = "{0:0.########}")]
+        public decimal QCPickChance { get; set; }
     }
 }

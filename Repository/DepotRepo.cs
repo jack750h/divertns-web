@@ -68,7 +68,8 @@ namespace Repository
                 new ParmStruct("@DepotName", SqlDbType.VarChar, 0, info.DepotName, ParameterDirection.Input),
                 new ParmStruct("@DepotAddress", SqlDbType.VarChar, 0, info.DepotAddress, ParameterDirection.Input),
                 new ParmStruct("@DepotPhoneNumber", SqlDbType.VarChar, 0, info.DepotPhoneNumber, ParameterDirection.Input),
-                new ParmStruct("@QCIntervalID", SqlDbType.Int, 0, info.QCIntervalID, ParameterDirection.Input)
+                new ParmStruct("@QCIntervalID", SqlDbType.Int, 0, info.QCIntervalID, ParameterDirection.Input),
+                new ParmStruct("@QCPickChance", SqlDbType.Decimal, 0, info.QCPickChance, ParameterDirection.Input)
             };
 
             return db.SendData("spEditDepot", parms) > 0;
@@ -82,7 +83,8 @@ namespace Repository
                 new ParmStruct("@DepotName", SqlDbType.VarChar, 0, info.DepotName, ParameterDirection.Input),
                 new ParmStruct("@DepotAddress", SqlDbType.VarChar, 0, info.DepotAddress, ParameterDirection.Input),
                 new ParmStruct("@DepotPhoneNumber", SqlDbType.VarChar, 0, info.DepotPhoneNumber, ParameterDirection.Input),
-                new ParmStruct("@QCIntervalID", SqlDbType.Int, 0, info.QCIntervalID, ParameterDirection.Input)
+                new ParmStruct("@QCIntervalID", SqlDbType.Int, 0, info.QCIntervalID, ParameterDirection.Input),
+                new ParmStruct("@QCPickChance", SqlDbType.Decimal, 0, info.QCPickChance, ParameterDirection.Input)
             };
 
             return db.SendData("spAddDepot", parms) > 0;
@@ -120,7 +122,8 @@ namespace Repository
                 DepotPhoneNumber = row["DepotPhoneNumber"].ToString(),
                 QCIntervalID = Convert.ToInt32(row["QCIntervalID"]),
                 QCIntervalName = row["QCIntervalName"].ToString(),
-                Enabled = Convert.ToBoolean(row["Enabled"])
+                Enabled = Convert.ToBoolean(row["Enabled"]),
+                QCPickChance = Convert.ToDecimal(row["QCPickChance"])
             };
         }
     }

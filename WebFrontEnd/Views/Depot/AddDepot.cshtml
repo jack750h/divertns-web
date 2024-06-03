@@ -47,6 +47,13 @@
             </div>
         </div>
         <br />
+        <div class="form-group">
+            @Html.LabelFor(model => model.QCPickChance, htmlAttributes: new { @class = "control-label col" })
+            <div class="col">
+                @Html.EditorFor(model => model.QCPickChance, new { htmlAttributes = new { @class = "form-control border-dark" } })
+            </div>
+        </div>
+        <br />
         <p class="text-danger">@ViewBag.Msg</p>
         <br />
         <div class="form-group">

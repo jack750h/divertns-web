@@ -94,5 +94,22 @@ namespace WebFrontEnd.Controllers
                 return InternalServerError(ex);
             }
         }
+
+        [Route("insertShipping")]
+        [HttpPost]
+        public IHttpActionResult InsertShipping([FromBody] Shipping info)
+        {
+            try
+            {
+                if (dataService.InsertShipping(info))
+                    return Ok();
+                else
+                    return BadRequest();
+            }
+            catch (Exception ex)
+            {
+                return InternalServerError(ex);
+            }
+        }
     }
 }
