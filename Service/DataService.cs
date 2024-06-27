@@ -29,6 +29,11 @@ namespace Service
             return repo.InsertQC(info);
         }
 
+        public bool InsertQCE(QCE info)
+        {
+            return repo.InsertQCE(info);
+        }
+
         public bool InsertReceiving(Receiving info)
         {
             return repo.InsertReceiving(info);

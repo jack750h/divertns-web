@@ -78,6 +78,23 @@ namespace WebFrontEnd.Controllers
             }
         }
 
+        [Route("insertQCE")]
+        [HttpPost]
+        public IHttpActionResult InsertQCE([FromBody] QCE info)
+        {
+            try
+            {
+                if (dataService.InsertQCE(info))
+                    return Ok();
+                else
+                    return BadRequest();
+            }
+            catch (Exception ex)
+            {
+                return InternalServerError(ex);
+            }
+        }
+
         [Route("insertReceiving")]
         [HttpPost]
         public IHttpActionResult InsertReceiving([FromBody] Receiving info)

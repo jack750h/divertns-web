@@ -101,6 +101,23 @@ namespace Repository
             return db.SendData("spInsertQCRecord", parms) > 0;
         }
 
+        public bool InsertQCE(QCE info)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>()
+            {
+                new ParmStruct("@TagNumber", SqlDbType.VarChar, 50, info.TagNumber, ParameterDirection.Input),
+                new ParmStruct("@Prefix", SqlDbType.VarChar, 50, info.Prefix, ParameterDirection.Input),
+                new ParmStruct("@GoodCount", SqlDbType.VarChar, 50, info.GoodCount, ParameterDirection.Input),
+                new ParmStruct("@WrongProduct", SqlDbType.VarChar, 50, info.WrongProduct, ParameterDirection.Input),
+                new ParmStruct("@RejectCount", SqlDbType.VarChar, 50, info.RejectCount, ParameterDirection.Input),
+                new ParmStruct("@Product", SqlDbType.VarChar, 50, info.Product, ParameterDirection.Input),
+                new ParmStruct("@Date", SqlDbType.VarChar, 50, info.Date, ParameterDirection.Input),
+                new ParmStruct("@Time", SqlDbType.VarChar, 50, info.Time, ParameterDirection.Input)
+            };
+
+            return db.SendData("spInsertQCERecord", parms) > 0;
+        }
+
         public List<QualityControl> GetQCForImport()
         {
             List<QualityControl> info = new List<QualityControl>();
