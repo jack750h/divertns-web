@@ -20,6 +20,16 @@ namespace Repository
             db = new DataAccess();
         }
 
+        public bool UploadDatabase(string jsonContent)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>()
+            {
+                new ParmStruct("@JsonContent", SqlDbType.NVarChar, 0, jsonContent, ParameterDirection.Input)
+            };
+
+            return db.SendData("spUploadDatabase", parms) > 0;
+        }
+
         public bool InsertScanline(Scanline info)
         {
             List<ParmStruct> parms = new List<ParmStruct>()

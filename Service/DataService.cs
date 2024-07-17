@@ -19,6 +19,11 @@ namespace Service
             repo = new DataRepo();
         }
 
+        public bool UploadDatabase(string jsonContent)
+        {
+            return repo.UploadDatabase(jsonContent);
+        }
+
         public bool InsertScanline(Scanline info)
         {
             return repo.InsertScanline(info);
