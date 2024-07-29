@@ -151,12 +151,20 @@ namespace WebFrontEnd.Controllers
         [HttpPost]
         public IHttpActionResult InsertScanline([FromBody] Scanline info)
         {
-            try 
+            try
             {
-                if (dataService.InsertScanline(info))
-                    return Ok();
-                else
-                    return BadRequest();
+                var result = dataService.InsertScanline(info);
+                switch (result)
+                {
+                    case InsertResult.Success:
+                        return Ok();
+                    case InsertResult.AlreadyExists:
+                        return Conflict();
+                    case InsertResult.OtherFailure:
+                        return BadRequest();
+                    default:
+                        return BadRequest();
+                }
             }
             catch (Exception ex)
             {
@@ -170,10 +178,18 @@ namespace WebFrontEnd.Controllers
         {
             try
             {
-                if (dataService.InsertQC(info))
-                    return Ok();
-                else
-                    return BadRequest();
+                var result = dataService.InsertQC(info);
+                switch (result)
+                {
+                    case InsertResult.Success:
+                        return Ok();
+                    case InsertResult.AlreadyExists:
+                        return Conflict();
+                    case InsertResult.OtherFailure:
+                        return BadRequest();
+                    default:
+                        return BadRequest();
+                }
             }
             catch (Exception ex)
             {
@@ -187,10 +203,18 @@ namespace WebFrontEnd.Controllers
         {
             try
             {
-                if (dataService.InsertQCE(info))
-                    return Ok();
-                else
-                    return BadRequest();
+                var result = dataService.InsertQCE(info);
+                switch (result)
+                {
+                    case InsertResult.Success:
+                        return Ok();
+                    case InsertResult.AlreadyExists:
+                        return Conflict();
+                    case InsertResult.OtherFailure:
+                        return BadRequest();
+                    default:
+                        return BadRequest();
+                }
             }
             catch (Exception ex)
             {
@@ -204,10 +228,18 @@ namespace WebFrontEnd.Controllers
         {
             try
             {
-                if (dataService.InsertReceiving(info))
-                    return Ok();
-                else
-                    return BadRequest();
+                var result = dataService.InsertReceiving(info);
+                switch (result)
+                {
+                    case InsertResult.Success:
+                        return Ok();
+                    case InsertResult.AlreadyExists:
+                        return Conflict();
+                    case InsertResult.OtherFailure:
+                        return BadRequest();
+                    default:
+                        return BadRequest();
+                }
             }
             catch (Exception ex)
             {
@@ -221,10 +253,18 @@ namespace WebFrontEnd.Controllers
         {
             try
             {
-                if (dataService.InsertShipping(info))
-                    return Ok();
-                else
-                    return BadRequest();
+                var result = dataService.InsertShipping(info);
+                switch (result)
+                {
+                    case InsertResult.Success:
+                        return Ok();
+                    case InsertResult.AlreadyExists:
+                        return Conflict();
+                    case InsertResult.OtherFailure:
+                        return BadRequest();
+                    default:
+                        return BadRequest();
+                }
             }
             catch (Exception ex)
             {

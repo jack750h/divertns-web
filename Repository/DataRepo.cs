@@ -3,6 +3,7 @@ using Model;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Data.SqlClient;
 using System.Linq;
 using System.Net.NetworkInformation;
 using System.Text;
@@ -30,7 +31,7 @@ namespace Repository
             return db.SendData("spUploadDatabase", parms) > 0;
         }
 
-        public bool InsertScanline(Scanline info)
+        public InsertResult InsertScanline(Scanline info)
         {
             List<ParmStruct> parms = new List<ParmStruct>()
             {
@@ -52,10 +53,21 @@ namespace Repository
                 new ParmStruct("@IsQc", SqlDbType.Bit, 0, info.IsQC, ParameterDirection.Input)
             };
 
-            return db.SendData("spInsertScanline", parms) > 0;
+            try
+            {
+                int rowsAffected = db.SendData("spInsertScanline", parms);
+                return rowsAffected > 0 ? InsertResult.Success : InsertResult.OtherFailure;
+            }
+            catch (SqlException ex)
+            {
+                if (ex.Number == 2627 || ex.Number == 2601) // Unique constraint violation
+                    return InsertResult.AlreadyExists;
+                else
+                    return InsertResult.OtherFailure;
+            }
         }
 
-        public bool InsertReceiving(Receiving info)
+        public InsertResult InsertReceiving(Receiving info)
         {
             List<ParmStruct> parms = new List<ParmStruct>()
             {
@@ -70,10 +82,21 @@ namespace Repository
                 new ParmStruct("@Printed", SqlDbType.Bit, 0, info.Printed, ParameterDirection.Input)
             };
 
-            return db.SendData("spInsertReceiving", parms) > 0;
+            try
+            {
+                int rowsAffected = db.SendData("spInsertReceiving", parms);
+                return rowsAffected > 0 ? InsertResult.Success : InsertResult.OtherFailure;
+            }
+            catch (SqlException ex)
+            {
+                if (ex.Number == 2627 || ex.Number == 2601) // Unique constraint violation
+                    return InsertResult.AlreadyExists;
+                else
+                    return InsertResult.OtherFailure;
+            }
         }
 
-        public bool InsertShipping(Shipping info)
+        public InsertResult InsertShipping(Shipping info)
         {
             List<ParmStruct> parms = new List<ParmStruct>()
             {
@@ -90,10 +113,21 @@ namespace Repository
                 new ParmStruct("@Printed", SqlDbType.Bit, 0, info.Printed, ParameterDirection.Input)
             };
 
-            return db.SendData("spInsertShipping", parms) > 0;
+            try
+            {
+                int rowsAffected = db.SendData("spInsertShipping", parms);
+                return rowsAffected > 0 ? InsertResult.Success : InsertResult.OtherFailure;
+            }
+            catch (SqlException ex)
+            {
+                if (ex.Number == 2627 || ex.Number == 2601) // Unique constraint violation
+                    return InsertResult.AlreadyExists;
+                else
+                    return InsertResult.OtherFailure;
+            }
         }
 
-        public bool InsertQC(QualityControl info)
+        public InsertResult InsertQC(QualityControl info)
         {
             List<ParmStruct> parms = new List<ParmStruct>()
             {
@@ -108,10 +142,21 @@ namespace Repository
                 new ParmStruct("@Time", SqlDbType.VarChar, 50, info.Time, ParameterDirection.Input)
             };
 
-            return db.SendData("spInsertQCRecord", parms) > 0;
+            try
+            {
+                int rowsAffected = db.SendData("spInsertQCRecord", parms);
+                return rowsAffected > 0 ? InsertResult.Success : InsertResult.OtherFailure;
+            }
+            catch (SqlException ex)
+            {
+                if (ex.Number == 2627 || ex.Number == 2601) // Unique constraint violation
+                    return InsertResult.AlreadyExists;
+                else
+                    return InsertResult.OtherFailure;
+            }
         }
 
-        public bool InsertQCE(QCE info)
+        public InsertResult InsertQCE(QCE info)
         {
             List<ParmStruct> parms = new List<ParmStruct>()
             {
@@ -125,7 +170,17 @@ namespace Repository
                 new ParmStruct("@Time", SqlDbType.VarChar, 50, info.Time, ParameterDirection.Input)
             };
 
-            return db.SendData("spInsertQCERecord", parms) > 0;
+            try
+            {
+                int rowsAffected = db.SendData("spInsertQCERecord", parms);
+                return rowsAffected > 0 ? InsertResult.Success : InsertResult.OtherFailure;
+            }
+            catch (SqlException ex)
+            {
+                if (ex.Number == 2627 || ex.Number == 2601) // Unique constraint violation
+                    return InsertResult.AlreadyExists;
+                throw; // Rethrow other SQL exceptions
+            }
         }
 
         public List<QualityControl> GetQCForImport()

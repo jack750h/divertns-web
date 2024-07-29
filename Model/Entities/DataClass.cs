@@ -6,6 +6,13 @@ using System.Threading.Tasks;
 
 namespace Model
 {
+    public enum InsertResult
+    {
+        Success,
+        AlreadyExists,
+        OtherFailure
+    }
+
     public class Scanline
     {
         public string TagNumber { get; set; }

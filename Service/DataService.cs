@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Types;
+using static Repository.DataRepo;
 
 namespace Service
 {
@@ -24,27 +25,27 @@ namespace Service
             return repo.UploadDatabase(jsonContent);
         }
 
-        public bool InsertScanline(Scanline info)
+        public InsertResult InsertScanline(Scanline info)
         {
             return repo.InsertScanline(info);
         }
 
-        public bool InsertQC(QualityControl info)
+        public InsertResult InsertQC(QualityControl info)
         {
             return repo.InsertQC(info);
         }
 
-        public bool InsertQCE(QCE info)
+        public InsertResult InsertQCE(QCE info)
         {
             return repo.InsertQCE(info);
         }
 
-        public bool InsertReceiving(Receiving info)
+        public InsertResult InsertReceiving(Receiving info)
         {
             return repo.InsertReceiving(info);
         }
 
-        public bool InsertShipping(Shipping info)
+        public InsertResult InsertShipping(Shipping info)
         {
             return repo.InsertShipping(info);
         }
