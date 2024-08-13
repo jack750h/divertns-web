@@ -25,29 +25,49 @@ namespace Service
             return repo.UploadDatabase(jsonContent);
         }
 
-        public InsertResult InsertScanline(Scanline info)
+        public int InitializeUpload(int recordCount, string deviceId)
         {
-            return repo.InsertScanline(info);
+            return repo.InitializeUpload(recordCount, deviceId);
         }
 
-        public InsertResult InsertQC(QualityControl info)
+        public bool ValidateUpload(int uploadID, int uploadedCount)
         {
-            return repo.InsertQC(info);
+            return repo.ValidateUpload(uploadID, uploadedCount);
         }
 
-        public InsertResult InsertQCE(QCE info)
+        public void MarkUploadComplete(int uploadID)
         {
-            return repo.InsertQCE(info);
+            repo.MarkUploadComplete(uploadID);
         }
 
-        public InsertResult InsertReceiving(Receiving info)
+        public void MarkUploadIncomplete(int uploadID)
         {
-            return repo.InsertReceiving(info);
+            repo.MarkUploadIncomplete(uploadID);
         }
 
-        public InsertResult InsertShipping(Shipping info)
+        public InsertResult InsertScanline(int uploadID, Scanline info)
         {
-            return repo.InsertShipping(info);
+            return repo.InsertScanline(uploadID, info);
+        }
+
+        public InsertResult InsertQC(int uploadID, QualityControl info)
+        {
+            return repo.InsertQC(uploadID, info);
+        }
+
+        public InsertResult InsertQCE(int uploadID, QCE info)
+        {
+            return repo.InsertQCE(uploadID, info);
+        }
+
+        public InsertResult InsertReceiving(int uploadID, Receiving info)
+        {
+            return repo.InsertReceiving(uploadID, info);
+        }
+
+        public InsertResult InsertShipping(int uploadID, Shipping info)
+        {
+            return repo.InsertShipping(uploadID, info);
         }
 
         public List<QualityControl> GetQCForImport()

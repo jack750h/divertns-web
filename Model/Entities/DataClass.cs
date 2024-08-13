@@ -92,4 +92,10 @@ namespace Model
         public bool Printed { get; set; }
         public bool Sent { get; set; }
     }
+
+    public class UploadInitRequest
+    {
+        public int RecordCount { get; set; }
+        public string DeviceId { get; set; }
+    }
 }

@@ -31,7 +31,53 @@ namespace Repository
             return db.SendData("spUploadDatabase", parms) > 0;
         }
 
-        public InsertResult InsertScanline(Scanline info)
+        public int InitializeUpload(int recordCount, string deviceId)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>()
+            {
+                new ParmStruct("@RecordCount", SqlDbType.Int, 0, recordCount, ParameterDirection.Input),
+                new ParmStruct("@DeviceID", SqlDbType.VarChar, 0, deviceId, ParameterDirection.Input),
+                new ParmStruct("@UploadID", SqlDbType.Int, 0, 0, ParameterDirection.Output)
+            };
+
+            db.SendData("spInitializeUpload", parms);
+
+            return (int)parms.Where(x => x.Name == "@UploadID").FirstOrDefault().Value;
+        }
+
+        public bool ValidateUpload(int uploadID, int uploadedCount)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>()
+            {
+                new ParmStruct("@UploadID", SqlDbType.Int, 0, uploadID, ParameterDirection.Input)
+            };
+
+            int expectedUpload = Convert.ToInt32(db.GetValue("spValidateUpload", parms));
+
+            return (expectedUpload == uploadedCount);
+        }
+
+        public void MarkUploadComplete(int uploadID)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>()
+            {
+                new ParmStruct("@UploadID", SqlDbType.Int, 0, uploadID, ParameterDirection.Input)
+            };
+
+            db.SendData("spMarkUploadComplete", parms);
+        }
+
+        public void MarkUploadIncomplete(int uploadID)
+        {
+            List<ParmStruct> parms = new List<ParmStruct>()
+            {
+                new ParmStruct("@UploadID", SqlDbType.Int, 0, uploadID, ParameterDirection.Input)
+            };
+
+            db.SendData("spMarkUploadIncomplete", parms);
+        }
+
+        public InsertResult InsertScanline(int uploadID, Scanline info)
         {
             List<ParmStruct> parms = new List<ParmStruct>()
             {
@@ -50,7 +96,8 @@ namespace Repository
                 new ParmStruct("@Type", SqlDbType.VarChar, 50, info.Type, ParameterDirection.Input),
                 new ParmStruct("@Rejected", SqlDbType.Bit, 0, info.Rejected, ParameterDirection.Input),
                 new ParmStruct("@Printed", SqlDbType.Bit, 0, info.Printed, ParameterDirection.Input),
-                new ParmStruct("@IsQc", SqlDbType.Bit, 0, info.IsQC, ParameterDirection.Input)
+                new ParmStruct("@IsQc", SqlDbType.Bit, 0, info.IsQC, ParameterDirection.Input),
+                new ParmStruct("@UploadID", SqlDbType.Int, 0, uploadID, ParameterDirection.Input)
             };
 
             try
@@ -67,7 +114,7 @@ namespace Repository
             }
         }
 
-        public InsertResult InsertReceiving(Receiving info)
+        public InsertResult InsertReceiving(int uploadID, Receiving info)
         {
             List<ParmStruct> parms = new List<ParmStruct>()
             {
@@ -79,7 +126,8 @@ namespace Repository
                 new ParmStruct("@Container", SqlDbType.VarChar, 50, info.Container, ParameterDirection.Input),
                 new ParmStruct("@Date", SqlDbType.VarChar, 50, info.Date, ParameterDirection.Input),
                 new ParmStruct("@Time", SqlDbType.VarChar, 50, info.Time, ParameterDirection.Input),
-                new ParmStruct("@Printed", SqlDbType.Bit, 0, info.Printed, ParameterDirection.Input)
+                new ParmStruct("@Printed", SqlDbType.Bit, 0, info.Printed, ParameterDirection.Input),
+                new ParmStruct("@UploadID", SqlDbType.Int, 0, uploadID, ParameterDirection.Input)
             };
 
             try
@@ -96,7 +144,7 @@ namespace Repository
             }
         }
 
-        public InsertResult InsertShipping(Shipping info)
+        public InsertResult InsertShipping(int uploadID, Shipping info)
         {
             List<ParmStruct> parms = new List<ParmStruct>()
             {
@@ -110,7 +158,8 @@ namespace Repository
                 new ParmStruct("@Container", SqlDbType.VarChar, 50, info.Container, ParameterDirection.Input),
                 new ParmStruct("@Date", SqlDbType.VarChar, 50, info.Date, ParameterDirection.Input),
                 new ParmStruct("@Time", SqlDbType.VarChar, 50, info.Time, ParameterDirection.Input),
-                new ParmStruct("@Printed", SqlDbType.Bit, 0, info.Printed, ParameterDirection.Input)
+                new ParmStruct("@Printed", SqlDbType.Bit, 0, info.Printed, ParameterDirection.Input),
+                new ParmStruct("@UploadID", SqlDbType.Int, 0, uploadID, ParameterDirection.Input)
             };
 
             try
@@ -127,7 +176,7 @@ namespace Repository
             }
         }
 
-        public InsertResult InsertQC(QualityControl info)
+        public InsertResult InsertQC(int uploadID, QualityControl info)
         {
             List<ParmStruct> parms = new List<ParmStruct>()
             {
@@ -139,7 +188,8 @@ namespace Repository
                 new ParmStruct("@QCSeal", SqlDbType.VarChar, 50, info.QCSeal, ParameterDirection.Input),
                 new ParmStruct("@IDCard", SqlDbType.VarChar, 50, info.IDCard, ParameterDirection.Input),
                 new ParmStruct("@Quantity", SqlDbType.VarChar, 50, info.Quantity, ParameterDirection.Input),
-                new ParmStruct("@Time", SqlDbType.VarChar, 50, info.Time, ParameterDirection.Input)
+                new ParmStruct("@Time", SqlDbType.VarChar, 50, info.Time, ParameterDirection.Input),
+                new ParmStruct("@UploadID", SqlDbType.Int, 0, uploadID, ParameterDirection.Input)
             };
 
             try
@@ -156,7 +206,7 @@ namespace Repository
             }
         }
 
-        public InsertResult InsertQCE(QCE info)
+        public InsertResult InsertQCE(int uploadID, QCE info)
         {
             List<ParmStruct> parms = new List<ParmStruct>()
             {
@@ -167,7 +217,8 @@ namespace Repository
                 new ParmStruct("@RejectCount", SqlDbType.VarChar, 50, info.RejectCount, ParameterDirection.Input),
                 new ParmStruct("@Product", SqlDbType.VarChar, 50, info.Product, ParameterDirection.Input),
                 new ParmStruct("@Date", SqlDbType.VarChar, 50, info.Date, ParameterDirection.Input),
-                new ParmStruct("@Time", SqlDbType.VarChar, 50, info.Time, ParameterDirection.Input)
+                new ParmStruct("@Time", SqlDbType.VarChar, 50, info.Time, ParameterDirection.Input),
+                new ParmStruct("@UploadID", SqlDbType.Int, 0, uploadID, ParameterDirection.Input)
             };
 
             try

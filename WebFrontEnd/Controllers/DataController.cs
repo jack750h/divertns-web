@@ -21,6 +21,7 @@ namespace WebFrontEnd.Controllers
         private readonly DepotService depotService = new DepotService();
         private readonly DataService dataService = new DataService();
 
+        #region DBUpload - Not used for now
         [Route("upload-database")]
         [HttpPost]
         public IHttpActionResult UploadDatabase()
@@ -118,7 +119,9 @@ namespace WebFrontEnd.Controllers
             public bool isQC { get; set; }
             public bool sent { get; set; }
         }
+        #endregion
 
+        #region GETS
         [Route("productlist")]
         [HttpGet]
         public IHttpActionResult GetProducts()
@@ -146,14 +149,31 @@ namespace WebFrontEnd.Controllers
         {
             return Ok(dataService.GetQCForImport());
         }
+        #endregion
 
-        [Route("insertScanline")]
+        #region New POSTS
+        [Route("initializeUpload")]
         [HttpPost]
-        public IHttpActionResult InsertScanline([FromBody] Scanline info)
+        public IHttpActionResult InitializeUpload([FromBody] UploadInitRequest request)
         {
             try
             {
-                var result = dataService.InsertScanline(info);
+                int uploadId = dataService.InitializeUpload(request.RecordCount, request.DeviceId);
+                return Ok(uploadId);
+            }
+            catch (Exception ex)
+            {
+                return InternalServerError(ex);
+            }
+        }
+
+        [Route("insertScanline/{uploadId}")]
+        [HttpPost]
+        public IHttpActionResult InsertScanline(int uploadId, [FromBody] Scanline info)
+        {
+            try
+            {
+                var result = dataService.InsertScanline(uploadId, info);
                 switch (result)
                 {
                     case InsertResult.Success:
@@ -172,13 +192,13 @@ namespace WebFrontEnd.Controllers
             }
         }
 
-        [Route("insertQC")]
+        [Route("insertQC/{uploadId}")]
         [HttpPost]
-        public IHttpActionResult InsertQC([FromBody] QualityControl info)
+        public IHttpActionResult InsertQC(int uploadId, [FromBody] QualityControl info)
         {
             try
             {
-                var result = dataService.InsertQC(info);
+                var result = dataService.InsertQC(uploadId, info);
                 switch (result)
                 {
                     case InsertResult.Success:
@@ -197,13 +217,13 @@ namespace WebFrontEnd.Controllers
             }
         }
 
-        [Route("insertQCE")]
+        [Route("insertQCE/{uploadId}")]
         [HttpPost]
-        public IHttpActionResult InsertQCE([FromBody] QCE info)
+        public IHttpActionResult InsertQCE(int uploadId, [FromBody] QCE info)
         {
             try
             {
-                var result = dataService.InsertQCE(info);
+                var result = dataService.InsertQCE(uploadId, info);
                 switch (result)
                 {
                     case InsertResult.Success:
@@ -222,13 +242,13 @@ namespace WebFrontEnd.Controllers
             }
         }
 
-        [Route("insertReceiving")]
+        [Route("insertReceiving/{uploadId}")]
         [HttpPost]
-        public IHttpActionResult InsertReceiving([FromBody] Receiving info)
+        public IHttpActionResult InsertReceiving(int uploadId, [FromBody] Receiving info)
         {
             try
             {
-                var result = dataService.InsertReceiving(info);
+                var result = dataService.InsertReceiving(uploadId, info);
                 switch (result)
                 {
                     case InsertResult.Success:
@@ -247,13 +267,13 @@ namespace WebFrontEnd.Controllers
             }
         }
 
-        [Route("insertShipping")]
+        [Route("insertShipping/{uploadId}")]
         [HttpPost]
-        public IHttpActionResult InsertShipping([FromBody] Shipping info)
+        public IHttpActionResult InsertShipping(int uploadId, [FromBody] Shipping info)
         {
             try
             {
-                var result = dataService.InsertShipping(info);
+                var result = dataService.InsertShipping(uploadId, info);
                 switch (result)
                 {
                     case InsertResult.Success:
@@ -271,5 +291,181 @@ namespace WebFrontEnd.Controllers
                 return InternalServerError(ex);
             }
         }
+
+        [Route("validateUpload")]
+        [HttpPost]
+        public IHttpActionResult ValidateUpload(int uploadId, int uploadedCount)
+        {
+            try
+            {
+                bool isValid = dataService.ValidateUpload(uploadId, uploadedCount);
+                if (isValid)
+                    return Ok();
+                else
+                    return BadRequest();
+            }
+            catch (Exception ex)
+            {
+                return InternalServerError(ex);
+            }
+        }
+
+        [Route("markUploadIncomplete")]
+        [HttpPost]
+        public IHttpActionResult MarkUploadIncomplete(int uploadId)
+        {
+            try
+            {
+                dataService.MarkUploadIncomplete(uploadId);
+                return Ok();
+            }
+            catch (Exception ex)
+            {
+                return InternalServerError(ex);
+            }
+        }
+
+        [Route("markUploadComplete")]
+        [HttpPost]
+        public IHttpActionResult MarkUploadComplete(int uploadId)
+        {
+            try
+            {
+                dataService.MarkUploadComplete(uploadId);
+                return Ok();
+            }
+            catch (Exception ex)
+            {
+                return InternalServerError(ex);
+            }
+        }
+        #endregion
+
+        #region Old POSTS
+        //[Route("insertScanline")]
+        //[HttpPost]
+        //public IHttpActionResult InsertScanline([FromBody] Scanline info)
+        //{
+        //    try
+        //    {
+        //        var result = dataService.InsertScanline(info);
+        //        switch (result)
+        //        {
+        //            case InsertResult.Success:
+        //                return Ok();
+        //            case InsertResult.AlreadyExists:
+        //                return Conflict();
+        //            case InsertResult.OtherFailure:
+        //                return BadRequest();
+        //            default:
+        //                return BadRequest();
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        return InternalServerError(ex);
+        //    }
+        //}
+
+        //[Route("insertQC")]
+        //[HttpPost]
+        //public IHttpActionResult InsertQC([FromBody] QualityControl info)
+        //{
+        //    try
+        //    {
+        //        var result = dataService.InsertQC(info);
+        //        switch (result)
+        //        {
+        //            case InsertResult.Success:
+        //                return Ok();
+        //            case InsertResult.AlreadyExists:
+        //                return Conflict();
+        //            case InsertResult.OtherFailure:
+        //                return BadRequest();
+        //            default:
+        //                return BadRequest();
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        return InternalServerError(ex);
+        //    }
+        //}
+
+        //[Route("insertQCE")]
+        //[HttpPost]
+        //public IHttpActionResult InsertQCE([FromBody] QCE info)
+        //{
+        //    try
+        //    {
+        //        var result = dataService.InsertQCE(info);
+        //        switch (result)
+        //        {
+        //            case InsertResult.Success:
+        //                return Ok();
+        //            case InsertResult.AlreadyExists:
+        //                return Conflict();
+        //            case InsertResult.OtherFailure:
+        //                return BadRequest();
+        //            default:
+        //                return BadRequest();
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        return InternalServerError(ex);
+        //    }
+        //}
+
+        //[Route("insertReceiving")]
+        //[HttpPost]
+        //public IHttpActionResult InsertReceiving([FromBody] Receiving info)
+        //{
+        //    try
+        //    {
+        //        var result = dataService.InsertReceiving(info);
+        //        switch (result)
+        //        {
+        //            case InsertResult.Success:
+        //                return Ok();
+        //            case InsertResult.AlreadyExists:
+        //                return Conflict();
+        //            case InsertResult.OtherFailure:
+        //                return BadRequest();
+        //            default:
+        //                return BadRequest();
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        return InternalServerError(ex);
+        //    }
+        //}
+
+        //[Route("insertShipping")]
+        //[HttpPost]
+        //public IHttpActionResult InsertShipping([FromBody] Shipping info)
+        //{
+        //    try
+        //    {
+        //        var result = dataService.InsertShipping(info);
+        //        switch (result)
+        //        {
+        //            case InsertResult.Success:
+        //                return Ok();
+        //            case InsertResult.AlreadyExists:
+        //                return Conflict();
+        //            case InsertResult.OtherFailure:
+        //                return BadRequest();
+        //            default:
+        //                return BadRequest();
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        return InternalServerError(ex);
+        //    }
+        //}
+        #endregion
     }
 }
